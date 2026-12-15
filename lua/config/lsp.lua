@@ -117,7 +117,6 @@ vim.diagnostic.config({
 })
 
 local capabilities = cmp_nvim_lsp.default_capabilities()
-capabilities = require("cmp_nvim_lsp").default_capabilities(capabilities)
 
 -- vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(vim.lsp.buf.hover, {border = "rounded", })
 -- vim.lsp.handlers["textDocument/signatureHelp"] = vim.lsp.with(vim.lsp.buf.signature_help, {border = "rounded", })
@@ -155,3 +154,18 @@ mason_lspconfig.setup({
 		end,
 	},
 })
+
+local tinymist_caps = vim.lsp.protocol.make_client_capabilities()
+tinymist_caps.textDocument.formatting.dynamicRegistration = false
+tinymist_caps.textDocument.rangeFormatting.dynamicRegistration = false
+
+vim.lsp.config("tinymist", {
+	cmd = { "tinymist" },
+	filetypes = { "typst" },
+	capabilities = tinymist_caps,
+	settings = {
+		formatterMode = "typstyle",
+		formatterProseWrap = true,
+	},
+})
+vim.lsp.enable("tinymist")
