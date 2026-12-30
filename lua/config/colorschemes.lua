@@ -9,5 +9,9 @@ vim.pack.add {
     "https://github.com/oskarnurm/koda.nvim",
     "https://github.com/EdenEast/nightfox.nvim",
     "https://github.com/ramojus/mellifluous.nvim",
+    "https://github.com/sainnhe/sonokai",
+    "https://github.com/maxmx03/fluoromachine.nvim",
+    "https://github.com/oxfist/night-owl.nvim",
+    "https://github.com/fenetikm/falcon",
     { name = "everviolet", src = "https://github.com/everviolet/nvim" },
 }

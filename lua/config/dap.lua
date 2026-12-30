@@ -46,7 +46,7 @@ dap.adapters.cpp = {
 
 local function find_debug_binary()
     local result = vim.system({
-        "find", "build", "-type", "f", "-perm", "/111", "-print0"
+        "find", "build", "-maxdepth", "1", "-type", "f", "-perm", "/111", "-print0"
     }, { text = false }):wait()
 
     if result.code ~= 0 then
@@ -88,7 +88,7 @@ local function find_debug_binary()
     end)
 
     if #candidates == 0 then
-        vim.notify("No executable with debug information found under build/", vim.log.levels.ERROR)
+        vim.notify("No executable with debug information found directly in build/", vim.log.levels.ERROR)
         return nil
     end
 
